@@ -1,0 +1,25 @@
+name: pGGonda
+version: 1.0.0
+main: pggonda.PGGonda
+api-version: '1.21'
+authors:
+  - pGGonda
+description: Onda GG com recompensas via Vault, nChat e ExcellentCrates.
+softdepend:
+  - Vault
+  - nChat
+  - ExcellentCrates
+commands:
+  gg:
+    description: Inicia a Onda GG.
+    usage: /gg [parar|recarregar|status|ajuda]
+    aliases:
+      - ggonda
+      - pggonda
+permissions:
+  pggonda.start:
+    description: Permite iniciar a Onda GG.
+    default: op
+  pggonda.admin:
+    description: Permite parar, recarregar e ver o status da Onda GG.
+    default: op

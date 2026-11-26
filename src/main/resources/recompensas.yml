@@ -1,0 +1,10 @@
+recompensas:
+  - tipo: dinheiro
+    quantidade: 1000
+  - tipo: item
+    itens:
+      - material: DIAMOND
+        quantidade: 2
+  - tipo: chave
+    comando: 'excellentcrates:key give %player% comum 1'
+    quantidade: 1
