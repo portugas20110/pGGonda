@@ -10,10 +10,11 @@ softdepend:
   - nChat
   - ExcellentCrates
 commands:
-  gg:
+  ggwave:
     description: Starts the GG Wave.
-    usage: /gg [parar|recarregar|status|ajuda]
+    usage: /ggwave [stop|reload|status|help]
     aliases:
+      - gg
       - ggonda
       - pggonda
 permissions:

@@ -130,7 +130,7 @@ public class Configuracao {
         mensagemStatus = m.getString("mensagem-status", "&7GG Wave: %estado% &7| Participants: &a%participantes%");
         mensagemAjuda = m.getStringList("mensagem-ajuda");
         if (mensagemAjuda.isEmpty()) {
-            mensagemAjuda = List.of("&e/gg &7- start the GG Wave", "&e/gg parar &7- end the GG Wave and deliver rewards", "&e/gg recarregar &7- reload files", "&e/gg status &7- show current status");
+            mensagemAjuda = List.of("&e/ggwave &7- start the GG Wave", "&e/ggwave stop &7- end the GG Wave and deliver rewards", "&e/ggwave reload &7- reload files", "&e/ggwave status &7- show current status", "&e/ggwave help &7- show this help");
         }
         estadoAtiva = m.getString("estado-ativa", "&aactive");
         estadoDesligada = m.getString("estado-desligada", "&cinactive");

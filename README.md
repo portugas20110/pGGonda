@@ -4,13 +4,13 @@ Plugin para Paper que implementa o evento **Onda GG**: o administrador inicia a 
 
 ## Download
 
-O JAR pronto para uso está em [`builds/pGGonda.jar`](builds/pGGonda.jar).
+O JAR pronto para uso está em [`builds/pGGwave.jar`](builds/pGGwave.jar).
 
 Coloque o arquivo na pasta `plugins` do servidor e reinicie.
 
 ## Como funciona
 
-- `/gg` inicia a Onda GG e anuncia no chat.
+- `/ggwave` inicia a Onda GG e anuncia no chat.
 - Aparece um título colorido com a mensagem do evento e a instrução para falar `gg`.
 - Cada jogador participa uma vez por onda.
 - Ao falar `gg`, o jogador recebe um som e uma mensagem privada. Nada é enviado ao chat global.
@@ -18,10 +18,13 @@ Coloque o arquivo na pasta `plugins` do servidor e reinicie.
 
 ## Comandos
 
-- `/gg` — inicia a Onda GG.
-- `/gg parar` — encerra a onda e entrega recompensas.
-- `/gg recarregar` — recarrega os arquivos de configuração.
-- `/gg status` — mostra o estado atual.
+- `/ggwave` — inicia a Onda GG.
+- `/ggwave stop` — encerra a onda e entrega recompensas.
+- `/ggwave reload` — recarrega os arquivos de configuração.
+- `/ggwave status` — mostra o estado atual.
+- `/ggwave help` — mostra a lista de comandos.
+
+Os aliases `/gg`, `/ggonda` e `/pggonda` também funcionam.
 
 Permissões: `pggonda.start` e `pggonda.admin`.
 
@@ -36,7 +39,7 @@ evento:
   cooldown-segundos: 30
 ```
 
-O plugin vem em inglês por padrão. Os textos ficam em `menssage.yml`, com as seções `en` e `pt_br`. Para usar português, altere `idioma` para `pt_br` e rode `/gg recarregar`.
+O plugin vem em inglês por padrão. Os textos ficam em `menssage.yml`, com as seções `en` e `pt_br`. Para usar português, altere `idioma` para `pt_br` e rode `/ggwave reload`.
 
 `recompensas.yml`:
 
@@ -65,4 +68,4 @@ Requer JDK 21 e Maven.
 mvn clean package
 ```
 
-O JAR é gerado em `target/pGGonda.jar`.
+O JAR é gerado em `target/pGGwave.jar`.

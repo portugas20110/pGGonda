@@ -34,7 +34,7 @@
     </dependencies>
 
     <build>
-        <finalName>pGGonda</finalName>
+        <finalName>pGGwave</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

@@ -32,9 +32,9 @@ public class PGGonda extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new OuvinteChat(this), this);
         Bukkit.getPluginManager().registerEvents(new OuvinteJogador(this), this);
         ComandoGG comando = new ComandoGG(this);
-        if (getCommand("gg") != null) {
-            getCommand("gg").setExecutor(comando);
-            getCommand("gg").setTabCompleter(comando);
+        if (getCommand("ggwave") != null) {
+            getCommand("ggwave").setExecutor(comando);
+            getCommand("ggwave").setTabCompleter(comando);
         }
         getLogger().info("pGGonda ativado.");
     }

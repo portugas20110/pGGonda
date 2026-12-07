@@ -11,7 +11,7 @@ import java.util.Map;
 
 public class ComandoGG implements CommandExecutor, TabCompleter {
 
-    private static final List<String> SUBCOMANDOS = List.of("parar", "recarregar", "status", "ajuda");
+    private static final List<String> SUBCOMANDOS = List.of("stop", "reload", "status", "help");
 
     private final PGGonda plugin;
 
@@ -31,10 +31,8 @@ public class ComandoGG implements CommandExecutor, TabCompleter {
             return true;
         }
         String subcomando = argumentos[0].toLowerCase(Locale.ROOT);
-        if (subcomando.equals("ajuda")) {
-            for (String linha : config.mensagemAjuda()) {
-                plugin.enviar(remetente, linha, Map.of());
-            }
+        if (subcomando.equals("help") || subcomando.equals("ajuda")) {
+            enviarAjuda(remetente, config);
             return true;
         }
         if (!remetente.hasPermission("pggonda.admin")) {
@@ -42,8 +40,8 @@ public class ComandoGG implements CommandExecutor, TabCompleter {
             return true;
         }
         switch (subcomando) {
-            case "parar" -> plugin.getOnda().encerrarOnda(remetente);
-            case "recarregar" -> {
+            case "stop", "parar" -> plugin.getOnda().encerrarOnda(remetente);
+            case "reload", "recarregar" -> {
                 plugin.recarregar();
                 plugin.enviar(remetente, config.mensagemRecarregado(), Map.of());
             }
@@ -51,13 +49,15 @@ public class ComandoGG implements CommandExecutor, TabCompleter {
                     "estado", plugin.getOnda().estaAtivo() ? config.estadoAtiva() : config.estadoDesligada(),
                     "participantes", plugin.getOnda().participantes()
             ));
-            default -> {
-                for (String linha : config.mensagemAjuda()) {
-                    plugin.enviar(remetente, linha, Map.of());
-                }
-            }
+            default -> enviarAjuda(remetente, config);
         }
         return true;
+    }
+
+    private void enviarAjuda(CommandSender remetente, Configuracao config) {
+        for (String linha : config.mensagemAjuda()) {
+            plugin.enviar(remetente, linha, Map.of());
+        }
     }
 
     @Override
