@@ -1,8 +1,11 @@
 package pggonda;
 
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -13,6 +16,7 @@ public class Configuracao {
     private static final Pattern HEX = Pattern.compile("(?i)^#?[0-9a-f]{6}$");
 
     private final PGGonda plugin;
+    private String idioma;
     private int duracaoSegundos;
     private int cooldownSegundos;
     private String titulo;
@@ -39,6 +43,9 @@ public class Configuracao {
     private String mensagemRecarregado;
     private String mensagemStatus;
     private List<String> mensagemAjuda;
+    private String estadoAtiva;
+    private String estadoDesligada;
+    private String estadoParada;
     private boolean usarVault;
     private boolean nchatBroadcast;
     private boolean usarCrates;
@@ -51,10 +58,9 @@ public class Configuracao {
 
     public void carregar() {
         FileConfiguration config = plugin.getConfig();
+        idioma = config.getString("idioma", "en").trim().toLowerCase(Locale.ROOT);
         duracaoSegundos = Math.max(1, config.getInt("evento.duracao-segundos", 60));
         cooldownSegundos = Math.max(0, config.getInt("evento.cooldown-segundos", 30));
-        titulo = config.getString("evento.titulo", "<b><gradient:#E7E1E1:#555555>ONDA GG</gradient></b>");
-        subtitulo = config.getString("evento.subtitulo", "<gradient:#FFE600:#39FF14>FALE GG PARA GANHAR UMA RECOMPENSA</gradient>");
         cores = new ArrayList<>();
         for (String cor : config.getStringList("evento.cores-arco-iris")) {
             if (HEX.matcher(cor).matches()) {
@@ -80,24 +86,55 @@ public class Configuracao {
         if (palavras.isEmpty()) {
             palavras.add("gg");
         }
-        mensagensInicio = config.getStringList("chat.mensagem-inicio");
-        mensagensFim = config.getStringList("chat.mensagem-fim");
-        mensagemParticipante = config.getString("chat.mensagem-participante", "&aGG registrado! Você receberá a recompensa quando a onda acabar.");
-        mensagemRecompensa = config.getString("chat.mensagem-recompensa", "&aVocê recebeu a recompensa da Onda GG!");
-        mensagemInventarioCheio = config.getString("chat.mensagem-inventario-cheio", "&cSeu inventário está cheio! Você não recebeu a recompensa da Onda GG.");
-        mensagemSemPermissao = config.getString("chat.mensagem-sem-permissao", "&cSem permissão.");
-        mensagemOndaAtiva = config.getString("chat.mensagem-onda-ativa", "&cA Onda GG já está ativa.");
-        mensagemCooldown = config.getString("chat.mensagem-cooldown", "&eAguarde %tempo%s.");
-        mensagemIniciada = config.getString("chat.mensagem-iniciada", "&aOnda GG iniciada.");
-        mensagemParada = config.getString("chat.mensagem-parada", "&eOnda GG encerrada.");
-        mensagemRecarregado = config.getString("chat.mensagem-recarregado", "&aConfiguração recarregada.");
-        mensagemStatus = config.getString("chat.mensagem-status", "&7Onda GG: %estado%");
-        mensagemAjuda = config.getStringList("chat.mensagem-ajuda");
         usarVault = config.getBoolean("integracoes.vault", true);
         nchatBroadcast = config.getBoolean("integracoes.nchat-broadcast", false);
         usarCrates = config.getBoolean("integracoes.excellentcrates", true);
         comandoChave = config.getString("integracoes.comando-chave", "excellentcrates:key give %player% comum 1");
         comandoCaixa = config.getString("integracoes.comando-caixa", "crates give %player% %caixa% %quantidade%");
+        carregarMensagens();
+    }
+
+    private void carregarMensagens() {
+        File arquivo = new File(plugin.getDataFolder(), "menssage.yml");
+        if (!arquivo.exists()) {
+            plugin.saveResource("menssage.yml", false);
+        }
+        FileConfiguration mensagens = YamlConfiguration.loadConfiguration(arquivo);
+        String secao = idioma.startsWith("pt") ? "pt_br" : "en";
+        ConfigurationSection m = mensagens.getConfigurationSection(secao);
+        if (m == null) {
+            m = mensagens.getConfigurationSection("en");
+        }
+        if (m == null) {
+            m = new YamlConfiguration();
+        }
+        titulo = m.getString("titulo", "<b><gradient:#E7E1E1:#555555>GG WAVE</gradient></b>");
+        subtitulo = m.getString("subtitulo", "<gradient:#FFE600:#39FF14>TYPE GG TO WIN A REWARD</gradient>");
+        mensagensInicio = m.getStringList("mensagem-inicio");
+        if (mensagensInicio.isEmpty()) {
+            mensagensInicio = List.of("&c&lGG WAVE &7started! &fType &a&lGG &fto win a reward.");
+        }
+        mensagensFim = m.getStringList("mensagem-fim");
+        if (mensagensFim.isEmpty()) {
+            mensagensFim = List.of("&c&lGG WAVE &7ended! &a%participantes% &7players participated.");
+        }
+        mensagemParticipante = m.getString("mensagem-participante", "&aGG registered! You will receive your reward when the wave ends.");
+        mensagemRecompensa = m.getString("mensagem-recompensa", "&aYou received the GG Wave reward!");
+        mensagemInventarioCheio = m.getString("mensagem-inventario-cheio", "&cYour inventory is full! You did not receive the GG Wave reward.");
+        mensagemSemPermissao = m.getString("mensagem-sem-permissao", "&cYou do not have permission for this.");
+        mensagemOndaAtiva = m.getString("mensagem-onda-ativa", "&cA GG Wave is already active.");
+        mensagemCooldown = m.getString("mensagem-cooldown", "&eWait &a%tempo%s &ebefore starting another GG Wave.");
+        mensagemIniciada = m.getString("mensagem-iniciada", "&aGG Wave started by &f%player%&a.");
+        mensagemParada = m.getString("mensagem-parada", "&eGG Wave ended by &f%player%&e.");
+        mensagemRecarregado = m.getString("mensagem-recarregado", "&aConfiguration reloaded.");
+        mensagemStatus = m.getString("mensagem-status", "&7GG Wave: %estado% &7| Participants: &a%participantes%");
+        mensagemAjuda = m.getStringList("mensagem-ajuda");
+        if (mensagemAjuda.isEmpty()) {
+            mensagemAjuda = List.of("&e/gg &7- start the GG Wave", "&e/gg parar &7- end the GG Wave and deliver rewards", "&e/gg recarregar &7- reload files", "&e/gg status &7- show current status");
+        }
+        estadoAtiva = m.getString("estado-ativa", "&aactive");
+        estadoDesligada = m.getString("estado-desligada", "&cinactive");
+        estadoParada = m.getString("estado-parada", "&cstopped");
     }
 
     private Sound som(String nome) {
@@ -109,6 +146,10 @@ public class Configuracao {
         } catch (IllegalArgumentException erro) {
             return null;
         }
+    }
+
+    public String idioma() {
+        return idioma;
     }
 
     public int duracaoSegundos() {
@@ -213,6 +254,18 @@ public class Configuracao {
 
     public List<String> mensagemAjuda() {
         return mensagemAjuda;
+    }
+
+    public String estadoAtiva() {
+        return estadoAtiva;
+    }
+
+    public String estadoDesligada() {
+        return estadoDesligada;
+    }
+
+    public String estadoParada() {
+        return estadoParada;
     }
 
     public boolean usarVault() {

@@ -48,7 +48,7 @@ public class ComandoGG implements CommandExecutor, TabCompleter {
                 plugin.enviar(remetente, config.mensagemRecarregado(), Map.of());
             }
             case "status" -> plugin.enviar(remetente, config.mensagemStatus(), Map.of(
-                    "estado", plugin.getOnda().estaAtivo() ? "&aativa" : "&cdesligada",
+                    "estado", plugin.getOnda().estaAtivo() ? config.estadoAtiva() : config.estadoDesligada(),
                     "participantes", plugin.getOnda().participantes()
             ));
             default -> {

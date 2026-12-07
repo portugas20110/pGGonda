@@ -75,7 +75,7 @@ public class Onda {
     public void encerrarOnda(CommandSender origem) {
         if (!ativo) {
             plugin.enviar(origem, plugin.getConfiguracao().mensagemStatus(), Map.of(
-                    "estado", "&cparada",
+                    "estado", plugin.getConfiguracao().estadoParada(),
                     "participantes", participantes.size()
             ));
             return;

@@ -1,8 +1,7 @@
+idioma: en
 evento:
   duracao-segundos: 60
   cooldown-segundos: 30
-  titulo: '<b><gradient:#E7E1E1:#555555>ONDA GG</gradient></b>'
-  subtitulo: '<gradient:#FFE600:#39FF14>FALE GG PARA GANHAR UMA RECOMPENSA</gradient>'
   cores-arco-iris:
     - '#FF2D2D'
     - '#FF9D00'
@@ -21,25 +20,6 @@ chat:
   usar-nchat: true
   palavras:
     - gg
-  mensagem-inicio:
-    - '&c&lONDA GG &7iniciada! &fFale &a&lGG &fpara ganhar recompensa.'
-  mensagem-fim:
-    - '&c&lONDA GG &7encerrada! &a%participantes% &7jogadores participaram.'
-  mensagem-participante: '&aGG registrado! Você receberá a recompensa quando a onda acabar.'
-  mensagem-recompensa: '&aVocê recebeu a recompensa da Onda GG!'
-  mensagem-inventario-cheio: '&cSeu inventário está cheio! Você não recebeu a recompensa da Onda GG.'
-  mensagem-sem-permissao: '&cVocê não tem permissão para isso.'
-  mensagem-onda-ativa: '&cA Onda GG já está ativa.'
-  mensagem-cooldown: '&eAguarde &a%tempo%s &epara iniciar outra Onda GG.'
-  mensagem-iniciada: '&aOnda GG iniciada por &f%player%&a.'
-  mensagem-parada: '&eOnda GG encerrada por &f%player%&e.'
-  mensagem-recarregado: '&aConfiguração recarregada.'
-  mensagem-status: '&7Onda GG: %estado% &7| Participantes: &a%participantes%'
-  mensagem-ajuda:
-    - '&e/gg &7- inicia a Onda GG'
-    - '&e/gg parar &7- encerra a Onda GG e entrega recompensas'
-    - '&e/gg recarregar &7- recarrega os arquivos'
-    - '&e/gg status &7- mostra o estado atual'
 integracoes:
   vault: true
   nchat-broadcast: false

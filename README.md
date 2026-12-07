@@ -11,7 +11,7 @@ Coloque o arquivo na pasta `plugins` do servidor e reinicie.
 ## Como funciona
 
 - `/gg` inicia a Onda GG e anuncia no chat.
-- Aparece um título colorido com **ONDA GG** e a instrução para falar `gg`.
+- Aparece um título colorido com a mensagem do evento e a instrução para falar `gg`.
 - Cada jogador participa uma vez por onda.
 - Ao falar `gg`, o jogador recebe um som e uma mensagem privada. Nada é enviado ao chat global.
 - Ao fim do tempo configurado, as recompensas são entregues.
@@ -30,12 +30,13 @@ Permissões: `pggonda.start` e `pggonda.admin`.
 `config.yml`:
 
 ```yaml
+idioma: en
 evento:
   duracao-segundos: 60
   cooldown-segundos: 30
-  titulo: '<b><gradient:#E7E1E1:#555555>ONDA GG</gradient></b>'
-  subtitulo: '<gradient:#FFE600:#39FF14>FALE GG PARA GANHAR UMA RECOMPENSA</gradient>'
 ```
+
+O plugin vem em inglês por padrão. Os textos ficam em `menssage.yml`, com as seções `en` e `pt_br`. Para usar português, altere `idioma` para `pt_br` e rode `/gg recarregar`.
 
 `recompensas.yml`:
 
